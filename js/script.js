@@ -598,80 +598,60 @@ if (typewriterText) {
     setTimeout(typeWriter, 800);
 }
 
-// ==================== LOAD CERTIFICATES (dengan staggered elegant animation) ====================
+// ==================== LOAD CERTIFICATES (tanpa animasi muncul) ====================
 function loadCertificates(filter = 'all') {
     if (!certificateGrid) return;
-    
-    // Smooth fade-out dulu
-    certificateGrid.style.opacity = '0';
-    certificateGrid.style.transform = 'translateY(12px)';
-    certificateGrid.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    
-    setTimeout(() => {
-        certificateGrid.innerHTML = '';
-        
-        const filteredCerts = filter === 'all' 
-            ? certificates 
-            : certificates.filter(cert => cert.type === filter);
-        
-        filteredCerts.forEach((cert, index) => {
-            const certElement = document.createElement('div');
-            certElement.className = 'certificate-item';
-            
-            // Initial state for animation
-            certElement.style.opacity = '0';
-            certElement.style.transform = 'translateY(28px) scale(0.97)';
-            certElement.style.transition = `opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.045}s, 
-                                           transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.045}s`;
-            
-            certElement.innerHTML = `
-                <div class="certificate-image-container">
-                    <img src="${cert.image}" alt="${cert.title}" class="certificate-image" loading="lazy">
-                    <div class="image-overlay">
-                        <i class="fas fa-expand"></i>
-                    </div>
+
+    certificateGrid.innerHTML = '';
+
+    const filteredCerts = filter === 'all' 
+        ? certificates 
+        : certificates.filter(cert => cert.type === filter);
+
+    filteredCerts.forEach(cert => {
+        const certElement = document.createElement('div');
+        certElement.className = 'certificate-item';
+
+        // Paksa langsung tampil, tanpa transisi/animasi masuk
+        certElement.style.opacity = '1';
+        certElement.style.transform = 'none';
+        certElement.style.transition = 'none';
+
+        certElement.innerHTML = `
+            <div class="certificate-image-container">
+                <img src="${cert.image}" alt="${cert.title}" class="certificate-image" loading="lazy">
+                <div class="image-overlay">
+                    <i class="fas fa-expand"></i>
                 </div>
-                <div class="certificate-content">
-                    <h4 class="certificate-title">${cert.title}</h4>
-                    <span class="certificate-type">${cert.type === 'national' ? 'Nasional' : 'Internasional'}</span>
-                    ${cert.link ? 
-                        `<a href="${cert.link}" target="_blank" class="certificate-link">
-                            <i class="fas fa-external-link-alt"></i> Verifikasi Sertifikat
-                        </a>` : 
-                        '<p class="certificate-link"><i class="fas fa-certificate"></i> Sertifikat</p>'
-                    }
-                </div>
-            `;
-            
-            const imageContainer = certElement.querySelector('.certificate-image-container');
-            const image = certElement.querySelector('.certificate-image');
-            
-            if (imageContainer && image) {
-                imageContainer.addEventListener('click', (e) => {
-                    if (!e.target.closest('.certificate-link')) {
-                        openImageModal(image.src, cert.title);
-                    }
-                });
-            }
-            
-            certificateGrid.appendChild(certElement);
-            
-            // Trigger staggered entrance
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    certElement.style.opacity = '1';
-                    certElement.style.transform = 'translateY(0) scale(1)';
-                });
+            </div>
+            <div class="certificate-content">
+                <h4 class="certificate-title">${cert.title}</h4>
+                <span class="certificate-type">${cert.type === 'national' ? 'Nasional' : 'Internasional'}</span>
+                ${cert.link ? 
+                    `<a href="${cert.link}" target="_blank" class="certificate-link">
+                        <i class="fas fa-external-link-alt"></i> Verifikasi Sertifikat
+                    </a>` : 
+                    '<p class="certificate-link"><i class="fas fa-certificate"></i> Sertifikat</p>'
+                }
+            </div>
+        `;
+
+        const imageContainer = certElement.querySelector('.certificate-image-container');
+        const image = certElement.querySelector('.certificate-image');
+
+        if (imageContainer && image) {
+            imageContainer.addEventListener('click', (e) => {
+                if (!e.target.closest('.certificate-link')) {
+                    openImageModal(image.src, cert.title);
+                }
             });
-        });
-        
-        // Fade grid back in
-        certificateGrid.style.opacity = '1';
-        certificateGrid.style.transform = 'translateY(0)';
-        
-        // Re-apply parallax after new items are loaded
-        setTimeout(addParallaxEffect, 100);
-    }, 280);
+        }
+
+        certificateGrid.appendChild(certElement);
+    });
+
+    // Parallax tetap ada (ini efek hover, bukan animasi muncul)
+    addParallaxEffect();
 }
 
 // ==================== CERTIFICATE FILTERING ====================
@@ -1056,17 +1036,6 @@ document.addEventListener('DOMContentLoaded', () => {
     addRippleEffect();
     initBountySection();
     initHeaderScroll();
-    
-    // Image load animation
-    document.querySelectorAll('img').forEach(img => {
-        if (img.complete) {
-            img.style.animation = 'scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
-        } else {
-            img.addEventListener('load', function() {
-                this.style.animation = 'scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
-            });
-        }
-    });
 });
 
 // Window scroll (fallback for older elements)
