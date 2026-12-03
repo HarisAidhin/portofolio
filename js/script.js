@@ -392,6 +392,11 @@ const certificates = [
         image: 'Sertifikat/serti61.png',
         link: 'https://soc.jakarta.go.id//certificate/view?token=$2y$13$orJL.nHYlMRWIJZYtnA2ieNtesDOLY0Ih.GX1GTlqlbhY8nGkjKoi' 
     }
+, {
+        title: 'Rumah Bimbingan Olimpiade',
+        type: 'national',
+        image: 'Sertifikat/serti62.jpg'
+    }
     
 ];
 
