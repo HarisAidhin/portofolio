@@ -405,6 +405,12 @@ const certificates = [
         type: 'national',
         image: 'Sertifikat/serti63.jpg'
     }
+, {
+    
+        title: 'PT Devata Studio Kreatif',
+        type: 'national',
+        image: 'Sertifikat/serti64.jpg'
+    }
     
 ];
 
