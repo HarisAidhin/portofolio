@@ -375,7 +375,7 @@ const certificates = [
     }
 , {
         title: 'Certified Cybersecurity Educator Professional (CCEP)',
-        type: 'international',
+        type: 'course',
         image: 'Sertifikat/serti59.jpg',
         link: 'https://courses.redteamleaders.com/exam-completion/dbf3a3c9f885853f'
     }
@@ -645,7 +645,11 @@ function loadCertificates(filter = 'all') {
             </div>
             <div class="certificate-content">
                 <h4 class="certificate-title">${cert.title}</h4>
-                <span class="certificate-type">${cert.type === 'national' ? 'Nasional' : 'Internasional'}</span>
+                <span class="certificate-type">${
+  cert.type === 'national' ? 'Nasional' :
+  cert.type === 'course' ? 'Course' :
+  'Internasional'
+}</span>
                 ${cert.link ? 
                     `<a href="${cert.link}" target="_blank" class="certificate-link">
                         <i class="fas fa-external-link-alt"></i> Verifikasi Sertifikat
