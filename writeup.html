@@ -1622,6 +1622,182 @@ student_data = fetch_student_data(nim_list)</code></pre>
                     </div>
             </div>
             </article>
+
+
+             <!-- Write-up 4 -->
+<article class="writeup-article">
+    <div class="writeup-header">
+        <div class="writeup-meta">
+            <span class="writeup-date"><i class="far fa-calendar"></i> 2026</span>
+            <span class="writeup-severity severity-high"><i class="fas fa-exclamation-circle"></i> High
+                Severity</span>
+            <span class="writeup-type"><i class="fas fa-folder"></i> Email Verification Bypass via Google OAuth</span>
+        </div>
+        <h2>Identifikasi Email Verification Bypass via Google OAuth</h2>
+    </div>
+
+    <div class="writeup-content">
+        <div class="writeup-summary">
+            <h3><i class="fas fa-clipboard-check"></i> Ringkasan</h3>
+            <p>Aplikasi target memiliki alur verifikasi email pada proses registrasi manual. Namun, status verifikasi
+                email dapat dilewati dengan memanfaatkan login Google OAuth menggunakan alamat email yang sama. Setelah
+                akun Google berhasil diautentikasi, pengguna dapat masuk ke aplikasi meskipun tautan verifikasi email
+                dari registrasi manual belum pernah diklik. Seluruh URL dan identitas target disensor pada write-up
+                ini.</p>
+        </div>
+
+        <div class="writeup-details">
+            <h3><i class="fas fa-search"></i> Temuan</h3>
+            <p>Pada halaman registrasi manual, aplikasi menampilkan pesan bahwa pengguna harus memverifikasi email
+                terlebih dahulu. Namun, ketika pengguna login menggunakan Google OAuth dengan alamat email yang sama,
+                aplikasi menganggap autentikasi berhasil dan memberi akses masuk tanpa memeriksa status verifikasi
+                email dari registrasi manual.</p>
+
+            <div class="writeup-image">
+                <svg role="img" aria-label="Ilustrasi AI: halaman registrasi menampilkan pesan verifikasi email"
+                    viewBox="0 0 800 420" width="100%" height="auto"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0f172a"/>
+                            <stop offset="100%" stop-color="#1e293b"/>
+                        </linearGradient>
+                        <linearGradient id="card1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#e2e8f0"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="420" fill="url(#bg1)"/>
+                    <rect x="180" y="40" width="440" height="340" rx="18" fill="url(#card1)"/>
+                    <rect x="210" y="70" width="180" height="18" rx="9" fill="#94a3b8"/>
+                    <rect x="210" y="105" width="380" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+                    <text x="225" y="133" font-family="Arial, sans-serif" font-size="14" fill="#475569">user@[REDACTED]</text>
+                    <rect x="210" y="165" width="380" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+                    <text x="225" y="193" font-family="Arial, sans-serif" font-size="14" fill="#475569">••••••••••••</text>
+                    <rect x="210" y="230" width="380" height="48" rx="8" fill="#2563eb"/>
+                    <text x="355" y="260" font-family="Arial, sans-serif" font-size="16" fill="#ffffff">Daftar</text>
+                    <rect x="210" y="300" width="380" height="54" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+                    <text x="230" y="323" font-family="Arial, sans-serif" font-size="13" fill="#92400e">Verifikasi Email Terlebih Dahulu</text>
+                    <text x="230" y="342" font-family="Arial, sans-serif" font-size="11" fill="#92400e">Email belum terverifikasi. Klik tombol di bawah.</text>
+                    <rect x="470" y="315" width="105" height="26" rx="6" fill="#f59e0b"/>
+                    <text x="480" y="333" font-family="Arial, sans-serif" font-size="9" fill="#ffffff">Kirim email</text>
+                </svg>
+                <p class="image-caption">Ilustrasi AI: halaman registrasi menampilkan pesan “Verifikasi Email Terlebih
+                    Dahulu” dan tombol kirim email verifikasi. Bukan screenshot asli.</p>
+            </div>
+
+            <h4>Langkah Reproduksi (Proof of Concept)</h4>
+            <div class="poc-steps">
+                <p><strong>1.</strong> Buka halaman login aplikasi target:
+                    <code>https://account.[REDACTED]/signin</code>.</p>
+                <p><strong>2.</strong> Klik tombol <strong>“Buat akun”</strong> untuk membuka halaman registrasi:
+                    <code>https://account.[REDACTED]/signup</code>.</p>
+                <p><strong>3.</strong> Isi formulir registrasi menggunakan alamat email dan password yang berada dalam
+                    kendali peneliti.</p>
+                <p><strong>4.</strong> Klik tombol <strong>“Daftar”</strong> untuk menyelesaikan proses registrasi.</p>
+                <p><strong>5.</strong> Setelah registrasi, aplikasi menampilkan pesan:
+                    <strong>“Verifikasi Email Terlebih Dahulu”</strong>.</p>
+                <p><strong>6.</strong> Aplikasi juga menampilkan informasi bahwa email yang digunakan belum terverifikasi
+                    dan pengguna harus melakukan verifikasi untuk mengakses seluruh fitur.</p>
+                <p><strong>7.</strong> Klik tombol <strong>“Kirim email verifikasi”</strong>.</p>
+                <p><strong>8.</strong> Aplikasi menampilkan pesan bahwa email verifikasi berhasil dikirim.</p>
+                <p><strong>9.</strong> Buka inbox email dan pastikan email berisi tautan verifikasi sudah diterima.</p>
+                <p><strong>10.</strong> Jangan klik tautan verifikasi tersebut. Biarkan status email tetap belum
+                    terverifikasi.</p>
+                <p><strong>11.</strong> Kembali ke halaman login:
+                    <code>https://account.[REDACTED]/signin</code>.</p>
+                <p><strong>12.</strong> Klik tombol <strong>“Masuk dengan Google”</strong>.</p>
+                <p><strong>13.</strong> Pilih akun Google dengan alamat email yang sama seperti yang digunakan saat
+                    registrasi manual.</p>
+                <p><strong>14.</strong> Proses autentikasi Google OAuth berhasil dan pengguna dapat masuk ke aplikasi.</p>
+                <p><strong>15.</strong> Logout dari aplikasi.</p>
+                <p><strong>16.</strong> Buka New Incognito Window dan akses kembali:
+                    <code>https://account.[REDACTED]/signin</code>.</p>
+                <p><strong>17.</strong> Lakukan login manual menggunakan alamat email dan password yang dibuat saat
+                    registrasi sebelumnya.</p>
+                <p><strong>18.</strong> Hasilnya, login berhasil dan pengguna dapat masuk kembali ke aplikasi meskipun
+                    tautan verifikasi email belum pernah diklik.</p>
+            </div>
+
+            <div class="writeup-image">
+                <svg role="img" aria-label="Ilustrasi AI: login Google OAuth dengan email yang sama"
+                    viewBox="0 0 800 420" width="100%" height="auto"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#111827"/>
+                            <stop offset="100%" stop-color="#1f2937"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="420" fill="url(#bg2)"/>
+                    <rect x="190" y="50" width="420" height="320" rx="18" fill="#ffffff"/>
+                    <text x="270" y="95" font-family="Arial, sans-serif" font-size="20" fill="#111827">Masuk dengan Google</text>
+                    <rect x="230" y="125" width="340" height="50" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <circle cx="260" cy="150" r="14" fill="#ef4444"/>
+                    <text x="285" y="156" font-family="Arial, sans-serif" font-size="14" fill="#334155">user@[REDACTED]</text>
+                    <rect x="230" y="195" width="340" height="50" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <circle cx="260" cy="220" r="14" fill="#f59e0b"/>
+                    <text x="285" y="226" font-family="Arial, sans-serif" font-size="14" fill="#334155">Akun Google lain</text>
+                    <rect x="230" y="270" width="340" height="46" rx="10" fill="#2563eb"/>
+                    <text x="350" y="299" font-family="Arial, sans-serif" font-size="16" fill="#ffffff">Lanjutkan</text>
+                    <text x="230" y="345" font-family="Arial, sans-serif" font-size="12" fill="#64748b">OAuth berhasil → akses masuk diberikan</text>
+                </svg>
+                <p class="image-caption">Ilustrasi AI: pemilihan akun Google OAuth dengan email yang sama. Bukan
+                    screenshot asli.</p>
+            </div>
+
+            <div class="writeup-image">
+                <svg role="img" aria-label="Ilustrasi AI: login manual berhasil meski email belum terverifikasi"
+                    viewBox="0 0 800 420" width="100%" height="auto"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0b1220"/>
+                            <stop offset="100%" stop-color="#172554"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="420" fill="url(#bg3)"/>
+                    <rect x="170" y="55" width="460" height="310" rx="18" fill="#ffffff"/>
+                    <circle cx="400" cy="125" r="34" fill="#22c55e"/>
+                    <path d="M384 125 L396 137 L418 112" stroke="#ffffff" stroke-width="8" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="285" y="190" font-family="Arial, sans-serif" font-size="22" fill="#111827">Login berhasil</text>
+                    <text x="220" y="225" font-family="Arial, sans-serif" font-size="14" fill="#475569">Email: user@[REDACTED]</text>
+                    <rect x="220" y="250" width="360" height="42" rx="9" fill="#fef2f2" stroke="#ef4444"/>
+                    <text x="240" y="276" font-family="Arial, sans-serif" font-size="13" fill="#991b1b">Status email: belum terverifikasi</text>
+                    <text x="220" y="320" font-family="Arial, sans-serif" font-size="12" fill="#64748b">Akses tetap diberikan melalui login manual setelah OAuth.</text>
+                </svg>
+                <p class="image-caption">Ilustrasi AI: login manual berhasil meskipun status email masih belum
+                    terverifikasi. Bukan screenshot asli.</p>
+            </div>
+        </div>
+
+        <div class="writeup-impact">
+            <h3><i class="fas fa-exclamation-circle"></i> Dampak</h3>
+            <ul>
+                <li><strong>Email Verification Bypass:</strong> Pengguna dapat memperoleh akses ke aplikasi tanpa
+                    menyelesaikan verifikasi email yang seharusnya menjadi kontrol keamanan.</li>
+                <li><strong>Account Trust Boundary Bypass:</strong> Alur OAuth dan registrasi manual tidak memiliki
+                    konsistensi pemeriksaan status verifikasi, sehingga batas kepercayaan akun dapat dilewati.</li>
+                <li><strong>Potensi Penyalahgunaan Akun:</strong> Akun dengan email belum terverifikasi dapat digunakan
+                    untuk mengakses fitur yang seharusnya dibatasi hingga verifikasi selesai.</li>
+                <li><strong>Risiko Logika Autentikasi:</strong> Ketidakkonsistenan antara metode login manual dan OAuth
+                    dapat menjadi dasar untuk bypass kontrol lain yang bergantung pada status verifikasi.</li>
+            </ul>
+        </div>
+
+        <div class="writeup-resolution">
+            <h3><i class="fas fa-check-circle"></i> Resolusi</h3>
+            <p>Setelah temuan ini dilaporkan, disarankan agar aplikasi menerapkan pemeriksaan status verifikasi email
+                secara konsisten pada seluruh metode autentikasi, termasuk Google OAuth. Jika email yang digunakan pada
+                OAuth sudah terdaftar melalui registrasi manual namun belum terverifikasi, aplikasi seharusnya tetap
+                meminta verifikasi email atau menandai akun sebagai belum terverifikasi. Selain itu, alur OAuth perlu
+                menyelaraskan status akun berdasarkan kebijakan verifikasi yang sama dengan login manual, serta
+                menambahkan logging dan monitoring untuk mendeteksi ketidakkonsistenan status verifikasi.</p>
+        </div>
+    </div>
+</article>
+
         </div>
         </div>
     </section>
