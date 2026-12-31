@@ -417,7 +417,13 @@ const certificates = [
         type: 'national',
         image: 'Sertifikat/serti65.jpg',
         link: 'https://csirt.unsri.ac.id/cek_piagam.php?no=PGM%2FCSIRT%2F2026%2F00145&k=F1D6D5D0E3CC'
-    }
+    },
+    {
+    
+        title: 'Sleman CSIRT',
+        type: 'national',
+        image: 'Sertifikat/serti66.jpg'
+}
     
 ];
 
