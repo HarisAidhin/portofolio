@@ -411,6 +411,13 @@ const certificates = [
         type: 'national',
         image: 'Sertifikat/serti64.jpg'
     }
+, {
+    
+        title: 'UNSRI CSIRT',
+        type: 'national',
+        image: 'Sertifikat/serti65.jpg',
+        link: 'https://csirt.unsri.ac.id/cek_piagam.php?no=PGM%2FCSIRT%2F2026%2F00145&k=F1D6D5D0E3CC'
+    }
     
 ];
 
